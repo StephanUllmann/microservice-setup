@@ -82,7 +82,7 @@ export const login: RequestHandler<{}, TokenResBody, LoginDTO> = async (req, res
     sameSite: 'strict'
   });
 
-  res.json({ message: 'Welcome back' });
+  res.json({ message: 'Welcome back', accessToken, refreshToken });
 };
 
 export const refresh: RequestHandler<{}, TokenResBody, RefreshTokenDTO> = async (req, res) => {
@@ -105,12 +105,12 @@ export const refresh: RequestHandler<{}, TokenResBody, RefreshTokenDTO> = async 
   // create new tokens with out util function
   const [newRefreshToken, newAccessToken] = await createTokens(user);
   // rend success message and new tokens in the body of the response
-  res.cookie('accessToken', accessToken, {
+  res.cookie('accessToken', newAccessToken, {
     secure: true,
     httpOnly: true,
     sameSite: 'strict'
   });
-  res.cookie('refreshToken', refreshToken, {
+  res.cookie('refreshToken', newRefreshToken, {
     secure: true,
     httpOnly: true,
     sameSite: 'strict'
