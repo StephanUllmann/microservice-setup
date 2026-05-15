@@ -1,4 +1,4 @@
-import { authServiceURL } from '@/utils';
+// import { authServiceURL } from '@/utils';
 
 type SuccessRes = { message: string };
 type TokenRes = SuccessRes & { accessToken: string; refreshToken: string };
@@ -19,7 +19,7 @@ const login = async (formData: LoginInput): Promise<TokenRes> => {
 };
 
 const me = async (): Promise<User> => {
-  const accessToken = localStorage.getItem('accessToken');
+  // const accessToken = localStorage.getItem('accessToken');
 
   const res = await fetch(`/auth/me`, {
     credentials: 'include',
@@ -30,7 +30,7 @@ const me = async (): Promise<User> => {
   return user;
 };
 const logout = async (): Promise<SuccessRes> => {
-  const accessToken = localStorage.getItem('accessToken');
+  // const accessToken = localStorage.getItem('accessToken');
   const refreshToken = localStorage.getItem('refreshToken');
 
   const res = await fetch(`/auth/logout`, {

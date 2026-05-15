@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { toast } from 'react-toastify';
 import { useAuth } from '@/context';
-import { login } from '@/data';
+// import { login } from '@/data';
 
 type LoginFormState = {
   email: string;
